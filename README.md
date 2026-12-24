@@ -1,4 +1,4 @@
-# VIT Bhopal Lost & Found (Fallback · Agentic Edition)
+# Lost & Found (Fallback · Agentic Edition)
 
 Autonomous, stateful multi-agent Campus Lost & Found built on Node.js + Express + PostgreSQL + S3 + Amazon Bedrock Converse API (with an automatic local multi-step tool-calling fallback when Bedrock is unavailable or unconfigured).
 
