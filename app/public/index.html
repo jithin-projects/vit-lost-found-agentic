@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VIT Bhopal Lost &amp; Found · Agentic Edition</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🔎 VIT Bhopal Lost &amp; Found</h1>
+      <p class="sub">Multi-turn AI concierge, autonomous watchdog, duplicate guard &amp; human-in-the-loop actions.</p>
+    </div>
+    <div class="badges">
+      <span id="watchdogBadge" class="badge watchdog">🛡️ Watchdog Idle</span>
+      <span id="agentBadge" class="badge agent">🤖 Agent Ready</span>
+      <span id="mode" class="badge">Connecting…</span>
+    </div>
+  </header>
+
+  <!-- Big-screen only: open /?screen -->
+  <section id="stage" class="stage-only">
+    <img id="qr" alt="Scan to open the app" />
+    <div class="stage-meta">
+      <p class="scan">Scan to post or chat with the AI Agent 📱</p>
+      <p id="url" class="url"></p>
+      <div class="stats-row">
+        <span><strong id="count">0</strong> items</span>
+        <span><strong id="statWaiting">0</strong> waiting</span>
+        <span><strong id="statWatches">0</strong> watches</span>
+        <span><strong id="statMatched">0</strong> AI matches</span>
+        <span><strong id="statPendingActions">0</strong> pending actions</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phone-only: Multi-turn Stateful AI Concierge -->
+  <section id="concierge" class="phone-only panel">
+    <div class="section-head">
+      <h2>🕵️ Lost something? Chat with the Campus Agent</h2>
+      <button id="resetChatBtn" type="button" class="mini">New chat</button>
+    </div>
+    <p class="hint">Remembers follow-ups across turns, checks inventory, proposes claims, or creates a proactive Lost Watch.</p>
+    <div id="chatThread" class="chat-thread" hidden></div>
+    <form id="conciergeForm" class="stack">
+      <input id="conciergeMsg" placeholder="e.g. Lost my blue bottle near AB1 · or follow up with '#3 claim'" maxlength="240" required />
+      <div class="row">
+        <input id="conciergeName" placeholder="Your first name (for alerts &amp; claims)" maxlength="40" />
+        <button id="conciergeBtn" type="submit">Send to Agent</button>
+      </div>
+    </form>
+    <div id="conciergeOut" class="agent-box" hidden></div>
+  </section>
+
+  <!-- Phone-only: Post found item with autonomous photo triage & duplicate guard -->
+  <section id="post" class="phone-only panel">
+    <h2>📦 I found something</h2>
+    <form id="form">
+      <label class="photo">
+        <input id="photo" name="photo" type="file" accept="image/*" capture="environment" />
+        <span id="photoLabel">📷 Take a photo (AI auto-triages!)</span>
+      </label>
+      <img id="preview" alt="" hidden />
+      <div id="triageBox" class="agent-box" hidden></div>
+      <input id="titleInput" name="title" placeholder="What is it? (auto-filled from photo or type here)" maxlength="80" />
+      <input id="locationInput" name="location" placeholder="Where? (e.g. AB1 2nd floor)" maxlength="80" required />
+      <div class="row">
+        <select id="categorySelect" name="category" aria-label="Category">
+          <option value="">Auto category (AI)</option>
+          <option value="electronics">Electronics</option>
+          <option value="bottle">Bottle / Flask</option>
+          <option value="id-card">ID Card</option>
+          <option value="keys">Keys</option>
+          <option value="wallet">Wallet</option>
+          <option value="bag">Bag / Backpack</option>
+          <option value="accessories">Accessories</option>
+          <option value="books">Books / Notes</option>
+          <option value="clothing">Clothing</option>
+          <option value="other">Other</option>
+        </select>
+        <input id="postedByInput" name="postedBy" placeholder="Your first name (optional)" maxlength="40" />
+      </div>
+      <input id="tagsInput" name="tags" placeholder="Tags (comma-separated, auto-generated)" maxlength="120" />
+      <input id="claimHintInput" name="claimHint" placeholder="Optional owner check question (e.g. What sticker is on it?)" maxlength="140" />
+      <button id="submit" type="submit">Post &amp; Run Matchmaker</button>
+      <p id="msg" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Found Items Grid + Filters -->
+  <section>
+    <div class="section-head">
+      <h2>Recently found</h2>
+      <div class="filters phone-only">
+        <input id="searchBox" type="search" placeholder="Filter by keyword or building…" />
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option value="electronics">Electronics</option>
+          <option value="bottle">Bottle</option>
+          <option value="id-card">ID Card</option>
+          <option value="keys">Keys</option>
+          <option value="wallet">Wallet</option>
+          <option value="bag">Bag</option>
+          <option value="accessories">Accessories</option>
+          <option value="books">Books</option>
+          <option value="clothing">Clothing</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div id="items" class="grid"></div>
+  </section>
+
+  <!-- Human-in-the-Loop Action Inbox + Ops Copilot -->
+  <section id="agentOps" class="agent-grid">
+    <div class="panel">
+      <div class="section-head">
+        <h2>⚡ Agent Action Inbox</h2>
+        <button id="watchdogBtn" type="button" class="secondary">🛡️ Run Watchdog</button>
+      </div>
+      <div id="watchdogOut" class="agent-box" hidden></div>
+      <div id="actionsList" class="feed-list"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🎛️ Ops Copilot</h2>
+      <p class="hint">Ask the coordinator agent to audit zones, scan duplicates, or resolve claimed watches.</p>
+      <form id="copilotForm" class="row">
+        <input id="copilotInput" placeholder="e.g. Audit queue for duplicates &amp; resolve claimed watches" maxlength="240" required />
+        <button id="copilotBtn" type="submit" class="secondary">Ask Copilot</button>
+      </form>
+      <div id="copilotOut" class="agent-box" hidden></div>
+    </div>
+  </section>
+
+  <!-- Live Lost Watches & Autonomous Agent Feed (Phones + Big Screen) -->
+  <section id="agentPanel" class="agent-grid">
+    <div class="panel">
+      <div class="section-head">
+        <h2>🔔 Active Lost Watches</h2>
+        <button id="sweepBtn" type="button" class="secondary">🧹 Run Campus Sweep</button>
+      </div>
+      <div id="sweepOut" class="agent-box" hidden></div>
+      <div id="watches" class="feed-list"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🤖 Autonomous Agent Activity</h2>
+      <div id="activity" class="feed-list"></div>
+    </div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
